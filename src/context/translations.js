@@ -457,9 +457,25 @@ const translations = {
     "enterYourName": "Enter your name",
     "validMobileTitle": "Enter a valid 10-digit phone number",
     "writeMessage": "Write your message...",
-    "findUsInShrigonda": "Find Us in Shrigonda"
+    "findUsInShrigonda": "Find Us in Shrigonda",
+    "whatsappChat": "Chat on WhatsApp",
+"callNow": "Call Now",
+"contactSubmitting": "Sending...",
+"contactSuccess": "Thank you! Your message has been sent successfully.",
+"contactError": "Message could not be sent. Please try again.",
+"whatsappIntro": "Have a quick question? Chat with us on WhatsApp."
+
   },
+
+
   "mr": {
+    "whatsappChat": "WhatsApp वर चॅट करा",
+"callNow": "आता कॉल करा",
+"contactSubmitting": "संदेश पाठवत आहे...",
+"contactSuccess": "धन्यवाद! तुमचा संदेश यशस्वीरित्या पाठवला आहे.",
+"contactError": "संदेश पाठवता आला नाही. पुन्हा प्रयत्न करा.",
+"whatsappIntro": "काही प्रश्न आहेत? WhatsApp वर आमच्याशी बोला.",
+
     "editProperty": "प्रॉपर्टीमध्ये बदल करा",
     "editPropertySubtitle": "तुमच्या प्रॉपर्टीची माहिती अपडेट करा.",
     "propertyInformation": "प्रॉपर्टीची माहिती",

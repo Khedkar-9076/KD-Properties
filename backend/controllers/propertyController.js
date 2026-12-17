@@ -1,22 +1,27 @@
+
 const db = require("../config/db");
 
 // Get All Properties
 exports.getAllProperties = (req, res) => {
-  db.query("SELECT * FROM properties ORDER BY created_at DESC", (err, results) => {
-    if (err) {
-      return res.status(500).json({
-        success: false,
-        message: "Failed to fetch properties"
+  db.query(
+    "SELECT * FROM properties ORDER BY created_at DESC",
+    (err, results) => {
+      if (err) {
+        return res.status(500).json({
+          success: false,
+          message: "Failed to fetch properties"
+        });
+      }
+
+      res.json({
+        success: true,
+        properties: results
       });
     }
-
-    res.json({
-      success: true,
-      properties: results
-    });
-  });
+  );
 };
-// Add New Property
+
+// Add New Property with Photo
 exports.addProperty = (req, res) => {
   const {
     title,
@@ -37,15 +42,31 @@ exports.addProperty = (req, res) => {
     });
   }
 
+  const imagePath = req.file
+    ? `/uploads/${req.file.filename}`
+    : image || null;
+
   const sql = `
     INSERT INTO properties
-    (title, category, property_type, price, location, description, image, area, bedrooms, created_by)
+    (title, category, property_type, price, location,
+     description, image, area, bedrooms, created_by)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
 
   db.query(
     sql,
-    [title, category, property_type, price ?? null, location, description || null, image || null, area ?? null, bedrooms ?? null, req.user?.id ?? null],
+    [
+      title,
+      category,
+      property_type,
+      price || null,
+      location,
+      description || null,
+      imagePath,
+      area || null,
+      bedrooms || null,
+      req.user?.id ?? null
+    ],
     (err, result) => {
       if (err) {
         return res.status(500).json({
@@ -58,11 +79,13 @@ exports.addProperty = (req, res) => {
       res.status(201).json({
         success: true,
         message: "Property added successfully",
-        propertyId: result.insertId
+        propertyId: result.insertId,
+        image: imagePath
       });
     }
   );
 };
+
 // Get Property By ID
 exports.getPropertyById = (req, res) => {
   const { id } = req.params;
@@ -93,7 +116,7 @@ exports.getPropertyById = (req, res) => {
   );
 };
 
-// Update Property
+// Update Property with Optional New Photo
 exports.updateProperty = (req, res) => {
   const { id } = req.params;
 
@@ -110,6 +133,10 @@ exports.updateProperty = (req, res) => {
     bedrooms
   } = req.body;
 
+  const newImage = req.file
+    ? `/uploads/${req.file.filename}`
+    : image || null;
+
   const sql = `
     UPDATE properties
     SET title = ?,
@@ -118,7 +145,7 @@ exports.updateProperty = (req, res) => {
         price = ?,
         location = ?,
         description = ?,
-        image = ?,
+        image = COALESCE(?, image),
         status = ?,
         area = ?,
         bedrooms = ?
@@ -131,64 +158,99 @@ exports.updateProperty = (req, res) => {
       title,
       category,
       property_type,
-      price,
+      price || null,
       location,
-      description,
-      image ?? null,
+      description || null,
+      newImage,
       status || "Available",
-      area ?? null,
-      bedrooms ?? null,
+      area || null,
+      bedrooms || null,
       id
     ],
     (err, result) => {
       if (err) {
         return res.status(500).json({
           success: false,
-          message: "Property update failed"
-        });
-      }
-
-      if (result.affectedRows === 0) {
-        return db.query("SELECT id FROM properties WHERE id = ?", [id], (checkErr, rows) => {
-          if (checkErr) return res.status(500).json({ success: false, message: "Could not verify property update" });
-          if (!rows.length) return res.status(404).json({ success: false, message: "Property not found" });
-          return res.json({ success: true, message: "Property updated successfully" });
-        });
-      }
-
-      res.json({ success: true, message: "Property updated successfully" });
-    }
-  );
-};
-
- 
-// Delete Property
-exports.deleteProperty = (req, res) => {
-  const { id } = req.params;
-
-  db.query("UPDATE enquiries SET property_id = NULL WHERE property_id = ?", [id], (unlinkErr) => {
-    if (unlinkErr) return res.status(500).json({ success: false, message: "Could not prepare property deletion", error: unlinkErr.message });
-    db.query(
-    "DELETE FROM properties WHERE id = ?",
-    [id],
-    (err, result) => {
-      if (err) {
-        return res.status(500).json({
-          success: false,
-          message: "Property deletion failed",
+          message: "Property update failed",
           error: err.message
         });
       }
 
       if (result.affectedRows === 0) {
-        return res.status(404).json({
+        return db.query(
+          "SELECT id FROM properties WHERE id = ?",
+          [id],
+          (checkErr, rows) => {
+            if (checkErr) {
+              return res.status(500).json({
+                success: false,
+                message: "Could not verify property update"
+              });
+            }
+
+            if (!rows.length) {
+              return res.status(404).json({
+                success: false,
+                message: "Property not found"
+              });
+            }
+
+            return res.json({
+              success: true,
+              message: "Property updated successfully"
+            });
+          }
+        );
+      }
+
+      res.json({
+        success: true,
+        message: "Property updated successfully"
+      });
+    }
+  );
+};
+
+// Delete Property
+exports.deleteProperty = (req, res) => {
+  const { id } = req.params;
+
+  db.query(
+    "UPDATE enquiries SET property_id = NULL WHERE property_id = ?",
+    [id],
+    (unlinkErr) => {
+      if (unlinkErr) {
+        return res.status(500).json({
           success: false,
-          message: "Property not found"
+          message: "Could not prepare property deletion"
         });
       }
 
-      res.json({ success: true, message: "Property deleted successfully" });
+      db.query(
+        "DELETE FROM properties WHERE id = ?",
+        [id],
+        (err, result) => {
+          if (err) {
+            return res.status(500).json({
+              success: false,
+              message: "Property deletion failed",
+              error: err.message
+            });
+          }
+
+          if (result.affectedRows === 0) {
+            return res.status(404).json({
+              success: false,
+              message: "Property not found"
+            });
+          }
+
+          res.json({
+            success: true,
+            message: "Property deleted successfully"
+          });
+        }
+      );
     }
   );
-  });
 };

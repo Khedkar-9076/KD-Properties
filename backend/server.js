@@ -6,6 +6,7 @@ const propertyRoutes = require("./routes/propertyRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const customerRoutes = require("./routes/customerRoutes");
 const db = require("./config/db");
+const path = require("path");
 
 const app = express();
 
@@ -14,6 +15,8 @@ app.use(express.json());
 app.use("/api/customers", customerRoutes);
 app.use("/api/properties", propertyRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/api/customers", customerRoutes);
 
 // Home Route
 app.get("/", (req, res) => {

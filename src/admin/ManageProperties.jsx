@@ -1,9 +1,10 @@
 
-
 import "./ManageProperties.css";
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LangContext";
+
+const API_URL = "http://localhost:5000";
 
 const ManageProperties = () => {
   const { t } = useLanguage();
@@ -14,13 +15,12 @@ const ManageProperties = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch Properties from Backend
   const fetchProperties = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/properties");
+      const response = await fetch(`${API_URL}/api/properties`);
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -39,7 +39,14 @@ const ManageProperties = () => {
     fetchProperties();
   }, [fetchProperties]);
 
-  // Delete Property from Database
+  const getImageUrl = (image) => {
+    if (!image) return "";
+
+    return image.startsWith("http")
+      ? image
+      : `${API_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+  };
+
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(t("confirmDeleteProperty"));
 
@@ -54,7 +61,7 @@ const ManageProperties = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/properties/${id}`,
+        `${API_URL}/api/properties/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -115,7 +122,6 @@ const ManageProperties = () => {
 
   return (
     <main className="manage-properties-page">
-
       <div className="manage-header">
         <div>
           <span>{t("adminPanel")}</span>
@@ -150,7 +156,6 @@ const ManageProperties = () => {
       </section>
 
       <section className="manage-content">
-
         <div className="manage-toolbar">
           <input
             type="text"
@@ -171,20 +176,22 @@ const ManageProperties = () => {
 
         {loading && <p>{t("loadingProperties")}</p>}
 
-        {error && (
-          <p style={{ color: "red" }}>{error}</p>
-        )}
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         {!loading && !error && (
           <>
             <div className="manage-property-grid">
-
               {filteredProperties.map((property) => (
                 <div className="manage-property-card" key={property.id}>
-
                   <div className="manage-property-image">
                     {property.image ? (
-                      <img src={property.image} alt={property.title} />
+                      <img
+                        src={getImageUrl(property.image)}
+                        alt={property.title || "Property"}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
                     ) : (
                       <div className="no-property-image">
                         {t("noImage")}
@@ -214,7 +221,6 @@ const ManageProperties = () => {
                     </h4>
 
                     <div className="manage-actions">
-
                       <Link
                         to={`/admin-edit-property/${property.id}`}
                         className="edit-property-btn"
@@ -228,13 +234,10 @@ const ManageProperties = () => {
                       >
                         {t("delete")}
                       </button>
-
                     </div>
                   </div>
-
                 </div>
               ))}
-
             </div>
 
             {filteredProperties.length === 0 && (
@@ -245,7 +248,6 @@ const ManageProperties = () => {
             )}
           </>
         )}
-
       </section>
     </main>
   );

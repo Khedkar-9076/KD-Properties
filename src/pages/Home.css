@@ -560,3 +560,163 @@
   color: #71818A;
   padding: 24px;
 }
+
+/* ==============================
+   HOME PAGE - GLOBAL DARK MODE
+============================== */
+
+[data-theme="dark"] .home {
+  background: var(--background);
+}
+
+[data-theme="dark"] .hero {
+  background: linear-gradient(120deg, #1D2A34, #121C24);
+}
+
+[data-theme="dark"] .hero-content h1,
+[data-theme="dark"] .hero-content h1 span,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .category-card h3,
+[data-theme="dark"] .property-info h3,
+[data-theme="dark"] .home-about h2 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .hero-content > p,
+[data-theme="dark"] .hero-image-label p,
+[data-theme="dark"] .section-heading p,
+[data-theme="dark"] .category-card p,
+[data-theme="dark"] .property-info p,
+[data-theme="dark"] .home-about p,
+[data-theme="dark"] .home-empty {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .hero-tag {
+  background: #354651;
+  color: var(--accent);
+}
+
+[data-theme="dark"] .hero-trust p {
+  color: var(--text);
+}
+
+[data-theme="dark"] .hero-trust div {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .hero-contact-btn {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .hero-image-label {
+  background: rgba(29, 42, 52, 0.95);
+}
+
+[data-theme="dark"] .hero-image-label h3 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .categories-section,
+[data-theme="dark"] .featured-section {
+  background: var(--background);
+}
+
+[data-theme="dark"] .category-card,
+[data-theme="dark"] .home-property-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .category-card:hover {
+  background: #263B46;
+}
+
+[data-theme="dark"] .category-icon,
+[data-theme="dark"] .property-image {
+  background: #263B46;
+}
+
+[data-theme="dark"] .home-about {
+  background: #263B46;
+}
+
+[data-theme="dark"] .home-about span,
+[data-theme="dark"] .category-link,
+[data-theme="dark"] .property-info h4 {
+  color: var(--primary);
+}
+
+[data-theme="dark"] .property-info {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .hero-contact-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Featured Property Image - Mobile Fix */
+
+.property-image {
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.property-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 500px) {
+  .property-image {
+    height: 230px;
+    min-height: 230px;
+  }
+
+  .property-image img {
+    height: 230px;
+    min-height: 230px;
+  }
+}
+
+.property-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  background: var(--secondary);
+}
+
+.property-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.property-image.image-error::after {
+  content: "🏡 Image Not Available";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  background: var(--secondary);
+}
+
+@media (max-width: 500px) {
+  .property-image {
+    height: 230px;
+  }
+}

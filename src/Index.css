@@ -4,11 +4,29 @@
   --primary-dark: #12565A;
   --secondary: #DDF1FA;
   --accent: #F4B183;
+
   --background: #F5FAFC;
+  --surface: #FFFFFF;
   --white: #FFFFFF;
   --text: #263B45;
   --muted: #71818A;
   --border: #E2EDF1;
+  --shadow: rgba(38, 59, 69, 0.08);
+}
+
+[data-theme="dark"] {
+  --primary: #54BFC0;
+  --primary-dark: #287F83;
+  --secondary: #263B46;
+  --accent: #F4B183;
+
+  --background: #121C24;
+  --surface: #1D2A34;
+  --white: #1D2A34;
+  --text: #F1F5F7;
+  --muted: #AAB8C2;
+  --border: #354651;
+  --shadow: rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -26,6 +44,13 @@ body {
   background: var(--background);
   color: var(--text);
   overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
 }
 
 button,
@@ -52,4 +77,17 @@ a {
 ::selection {
   background: var(--secondary);
   color: var(--primary-dark);
+}
+
+input,
+textarea,
+select {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
 }

@@ -1,19 +1,30 @@
 
 import "./EditProperty.css";
 import { useState, useEffect } from "react";
-
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LangContext";
 
-const categoryMap = { Room: "rooms", Plot: "plots", House: "houses", Shop: "shops" };
-const reverseCategoryMap = { rooms: "Room", plots: "Plot", houses: "House", shops: "Shop" };
+const categoryMap = {
+  Room: "rooms",
+  Plot: "plots",
+  House: "houses",
+  Shop: "shops"
+};
+
+const reverseCategoryMap = {
+  rooms: "Room",
+  plots: "Plot",
+  houses: "House",
+  shops: "Shop"
+};
+
+const API_URL = "http://localhost:5000";
 
 const EditProperty = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useLanguage();
 
-  
   const [formData, setFormData] = useState({
     title: "",
     category: "",
@@ -25,21 +36,20 @@ const EditProperty = () => {
     description: ""
   });
 
-const [existingImage, setExistingImage] = useState("");
+  const [existingImage, setExistingImage] = useState("");
+  const [newImage, setNewImage] = useState(null);
+  const [preview, setPreview] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [preview, setPreview] = useState("");
 
-  // Fetch Existing Property
   useEffect(() => {
     const fetchProperty = async () => {
       try {
         setLoading(true);
-        setError("");
 
         const response = await fetch(
-          `http://localhost:5000/api/properties/${id}`
+          `${API_URL}/api/properties/${id}`
         );
 
         const data = await response.json();
@@ -55,6 +65,7 @@ const [existingImage, setExistingImage] = useState("");
         }
 
         setExistingImage(property.image || "");
+
         setFormData({
           title: property.title || "",
           category: categoryMap[property.category] || "",
@@ -66,7 +77,14 @@ const [existingImage, setExistingImage] = useState("");
           description: property.description || ""
         });
 
-        setPreview(property.image || "");
+        setPreview(
+          property.image
+            ? property.image.startsWith("http")
+              ? property.image
+              : `${API_URL}${property.image}`
+            : ""
+        );
+
       } catch (err) {
         setError(err.message || t("editPropertyFetchFailed"));
       } finally {
@@ -76,6 +94,14 @@ const [existingImage, setExistingImage] = useState("");
 
     fetchProperty();
   }, [id, t]);
+
+  useEffect(() => {
+    return () => {
+      if (preview.startsWith("blob:")) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
 
   const handleChange = (e) => {
     setFormData({
@@ -87,16 +113,27 @@ const [existingImage, setExistingImage] = useState("");
   const handleImage = (e) => {
     const file = e.target.files[0];
 
-    if (file) {
-      if (preview && preview.startsWith("blob:")) {
-        URL.revokeObjectURL(preview);
-      }
+    if (!file) return;
 
-      setPreview(URL.createObjectURL(file));
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Only JPG, PNG and WEBP images are allowed.");
+      e.target.value = "";
+      return;
     }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setError("");
+    setNewImage(file);
+    setPreview(URL.createObjectURL(file));
   };
 
-  // Update Property in Database
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -110,28 +147,36 @@ const [existingImage, setExistingImage] = useState("");
 
     setSaving(true);
 
-    const propertyData = {
-      title: formData.title,
-      category: reverseCategoryMap[formData.category],
-      property_type: formData.purpose === "rent" ? "Rent" : "Sale",
-      price: formData.price === "" ? null : Number(formData.price),
-      location: formData.location,
-      area: formData.area === "" ? null : Number(formData.area),
-      bedrooms: formData.bedrooms === "" ? null : Number(formData.bedrooms),
-      description: formData.description,
-      image: existingImage
-    };
+    const propertyData = new FormData();
+
+    propertyData.append("title", formData.title);
+    propertyData.append(
+      "category",
+      reverseCategoryMap[formData.category]
+    );
+    propertyData.append(
+      "property_type",
+      formData.purpose === "rent" ? "Rent" : "Sale"
+    );
+    propertyData.append("price", formData.price || "");
+    propertyData.append("location", formData.location);
+    propertyData.append("area", formData.area || "");
+    propertyData.append("bedrooms", formData.bedrooms || "");
+    propertyData.append("description", formData.description);
+
+    if (newImage) {
+      propertyData.append("image", newImage);
+    }
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/properties/${id}`,
+        `${API_URL}/api/properties/${id}`,
         {
           method: "PUT",
           headers: {
-            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`
           },
-          body: JSON.stringify(propertyData)
+          body: propertyData
         }
       );
 
@@ -143,20 +188,13 @@ const [existingImage, setExistingImage] = useState("");
 
       alert(t("propertyUpdated"));
       navigate("/admin-properties");
+
     } catch (err) {
       setError(err.message || t("propertyUpdateFailed"));
     } finally {
       setSaving(false);
     }
   };
-
-  useEffect(() => {
-    return () => {
-      if (preview.startsWith("blob:")) {
-        URL.revokeObjectURL(preview);
-      }
-    };
-  }, [preview]);
 
   if (loading) {
     return (
@@ -250,7 +288,6 @@ const [existingImage, setExistingImage] = useState("");
                 type="number"
                 name="price"
                 min="0"
-                placeholder={t("enterPrice")}
                 value={formData.price}
                 onChange={handleChange}
               />
@@ -269,12 +306,24 @@ const [existingImage, setExistingImage] = useState("");
 
             <div className="edit-form-group">
               <label>{t("area")}</label>
-              <input type="number" name="area" min="0" value={formData.area} onChange={handleChange} />
+              <input
+                type="number"
+                name="area"
+                min="0"
+                value={formData.area}
+                onChange={handleChange}
+              />
             </div>
 
             <div className="edit-form-group">
               <label>{t("bedrooms")}</label>
-              <input type="number" name="bedrooms" min="0" value={formData.bedrooms} onChange={handleChange} />
+              <input
+                type="number"
+                name="bedrooms"
+                min="0"
+                value={formData.bedrooms}
+                onChange={handleChange}
+              />
             </div>
 
             <div className="edit-form-group full-width">
@@ -294,20 +343,24 @@ const [existingImage, setExistingImage] = useState("");
         <section className="edit-form-section">
           <h2>{t("propertyImage")}</h2>
           <p>{t("selectNewImage")}</p>
-          <small>{t("imagePreviewOnly")}</small>
+          <small>JPG, PNG, WEBP — Maximum 5 MB</small>
 
           <div className="edit-image-upload">
             <input
               type="file"
-              accept="image/*"
+              accept=".jpg,.jpeg,.png,.webp"
               onChange={handleImage}
             />
 
             {preview && (
               <div className="edit-image-preview">
                 <img src={preview} alt="Property preview" />
-                <p>{t("imagePreview")}</p>
+                <p>{newImage ? t("selectedImage") : t("imagePreview")}</p>
               </div>
+            )}
+
+            {!preview && (
+              <p>No image selected</p>
             )}
           </div>
         </section>

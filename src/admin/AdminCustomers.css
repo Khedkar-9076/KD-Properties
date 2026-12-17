@@ -308,3 +308,138 @@
     padding: 15px;
   }
 }
+/* SUCCESS MESSAGE */
+.customer-success {
+  background: #E5F6EC;
+  color: #207443;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+/* CUSTOMER STATUS */
+.customer-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.customer-status.active {
+  background: #E5F6EC;
+  color: #207443;
+}
+
+.customer-status.inactive {
+  background: #FFF0EF;
+  color: #C34E45;
+}
+
+/* ACTION BUTTONS */
+.customer-edit-btn {
+  background: #FFF3DF;
+  color: #A66A12;
+}
+
+.customer-status-btn {
+  background: #E9F2F5;
+  color: #35616D;
+}
+
+.customer-actions {
+  flex-wrap: wrap;
+  min-width: 230px;
+}
+
+/* EDIT CUSTOMER FORM */
+.customer-edit-form {
+  text-align: left;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.customer-edit-form h2 {
+  text-align: center;
+}
+
+.customer-edit-form label {
+  display: block;
+  color: #263B45;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+.customer-edit-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D5E3E8;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.customer-edit-form input:focus {
+  border-color: #176B70;
+}
+
+.customer-edit-form .customer-view-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 7px;
+  background: #176B70;
+  color: white;
+  cursor: pointer;
+}
+
+/* CUSTOMER ENQUIRIES */
+.customer-enquiries-modal {
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.customer-enquiries-modal h2 {
+  padding-right: 25px;
+}
+
+.customer-enquiry-item {
+  background: #F5FAFC;
+  border: 1px solid #E2EDF1;
+  border-radius: 9px;
+  padding: 17px;
+  margin-bottom: 14px;
+}
+
+.customer-enquiry-item h3 {
+  color: #176B70;
+  margin-bottom: 12px;
+}
+
+.customer-enquiry-item p {
+  color: #526B75;
+  font-size: 13px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.customer-enquiry-item small {
+  display: block;
+  color: #71818A;
+  margin-top: 12px;
+}
+
+@media (max-width: 750px) {
+  .customer-actions {
+    min-width: 220px;
+  }
+
+  .customer-enquiries-modal {
+    padding: 25px 18px;
+  }
+}

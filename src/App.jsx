@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./context/LangContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import Header from "./componet/Header";
 import Footer from "./componet/Footer";
@@ -21,9 +22,11 @@ import AdminCustomers from "./admin/AdminCustomers";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import Enquiry from "./pages/Enquiry";
 import ProtectedRoute from "./ProtectedRoute";
+import AdminSettings from "./admin/AdminSettings";
 
 function App() {
   return (
+    <ThemeProvider>
     <LanguageProvider>
       <BrowserRouter>
 
@@ -46,12 +49,14 @@ function App() {
             <Route path="/customer-dashboard" element={<ProtectedRoute storageKey="customerToken" loginPath="/customer-login"><CustomerDashboard /></ProtectedRoute>} />
             <Route path="/admin-customers" element={<ProtectedRoute storageKey="adminToken" loginPath="/admin-login"><AdminCustomers /></ProtectedRoute>} />
             <Route path="/enquiry" element={<Enquiry />} />
+            <Route path="/admin-settings" element={<ProtectedRoute storageKey="adminToken" loginPath="/admin-login"><AdminSettings /></ProtectedRoute>}/>
         </Routes>
 
         <Footer />
-
+      
       </BrowserRouter>
     </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

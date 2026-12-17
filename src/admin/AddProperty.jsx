@@ -7,7 +7,7 @@ import { useLanguage } from "../context/LangContext";
 const AddProperty = () => {
   const { t } = useLanguage();
 
-  const [formData, setFormData] = useState({
+  const initialForm = {
     title: "",
     category: "",
     purpose: "",
@@ -16,9 +16,12 @@ const AddProperty = () => {
     area: "",
     bedrooms: "",
     description: ""
-  });
+  };
 
+  const [formData, setFormData] = useState(initialForm);
+  const [image, setImage] = useState(null);
   const [preview, setPreview] = useState("");
+  const [fileKey, setFileKey] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -32,9 +35,33 @@ const AddProperty = () => {
   const handleImage = (e) => {
     const file = e.target.files[0];
 
-    if (file) {
-      setPreview(URL.createObjectURL(file));
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Only JPG, PNG and WEBP images are allowed.");
+      e.target.value = "";
+      return;
     }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setError("");
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
+  const resetForm = () => {
+    setFormData(initialForm);
+    setImage(null);
+    setPreview("");
+    setFileKey((prev) => prev + 1);
+    setError("");
   };
 
   const handleSubmit = async (e) => {
@@ -62,17 +89,20 @@ const AddProperty = () => {
       sale: "Sale"
     };
 
-    const propertyData = {
-      title: formData.title,
-      category: categoryMap[formData.category],
-      property_type: purposeMap[formData.purpose],
-      price: formData.price || null,
-      location: formData.location,
-      area: formData.area === "" ? null : Number(formData.area),
-      bedrooms: formData.bedrooms === "" ? null : Number(formData.bedrooms),
-      description: formData.description,
-      image: ""
-    };
+    const propertyData = new FormData();
+
+    propertyData.append("title", formData.title);
+    propertyData.append("category", categoryMap[formData.category]);
+    propertyData.append("property_type", purposeMap[formData.purpose]);
+    propertyData.append("price", formData.price || "");
+    propertyData.append("location", formData.location);
+    propertyData.append("area", formData.area || "");
+    propertyData.append("bedrooms", formData.bedrooms || "");
+    propertyData.append("description", formData.description);
+
+    if (image) {
+      propertyData.append("image", image);
+    }
 
     try {
       const response = await fetch(
@@ -80,10 +110,9 @@ const AddProperty = () => {
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`
           },
-          body: JSON.stringify(propertyData)
+          body: propertyData
         }
       );
 
@@ -95,41 +124,14 @@ const AddProperty = () => {
       }
 
       alert(t("propertyAdded"));
+      resetForm();
 
-      setFormData({
-        title: "",
-        category: "",
-        purpose: "",
-        price: "",
-        location: "",
-        area: "",
-        bedrooms: "",
-        description: ""
-      });
-
-      setPreview("");
-
-    } catch {
+    } catch (err) {
+      console.error("Add Property Error:", err);
       setError(t("backendConnectionFailed"));
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleReset = () => {
-    setFormData({
-      title: "",
-      category: "",
-      purpose: "",
-      price: "",
-      location: "",
-      area: "",
-      bedrooms: "",
-      description: ""
-    });
-
-    setPreview("");
-    setError("");
   };
 
   return (
@@ -263,12 +265,13 @@ const AddProperty = () => {
         <div className="form-section">
           <h2>{t("propertyImage")}</h2>
           <p>{t("uploadPropertyImage")}</p>
-          <small>{t("imagePreviewOnly")}</small>
+          <small>JPG, PNG, WEBP — Maximum 5 MB</small>
 
           <div className="image-upload-box">
             <input
+              key={fileKey}
               type="file"
-              accept="image/*"
+              accept=".jpg,.jpeg,.png,.webp"
               onChange={handleImage}
             />
 
@@ -287,9 +290,9 @@ const AddProperty = () => {
 
         <div className="add-property-actions">
           <button
-            type="reset"
+            type="button"
             className="cancel-property"
-            onClick={handleReset}
+            onClick={resetForm}
           >
             {t("resetForm")}
           </button>

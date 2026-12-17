@@ -2,6 +2,7 @@
 const express = require("express");
 const router = express.Router();
 
+
 const {
   getAllProperties,
   addProperty,
@@ -12,7 +13,7 @@ const {
 
 const verifyToken = require("../middleware/authMiddleware");
 
-// Admin Only Middleware
+const upload = require("../middleware/UploadMiddleware");
 const verifyAdmin = (req, res, next) => {
   if (!req.user || req.user.role !== "admin") {
     return res.status(403).json({
@@ -20,23 +21,30 @@ const verifyAdmin = (req, res, next) => {
       message: "Admin access required"
     });
   }
-
   next();
 };
 
-// Get All Properties
 router.get("/", getAllProperties);
-
-// Get Property By ID
 router.get("/:id", getPropertyById);
 
-// Add Property
-router.post("/", verifyToken, verifyAdmin, addProperty);
+// Add Property with Photo
+router.post(
+  "/",
+  verifyToken,
+  verifyAdmin,
+  upload.single("image"),
+  addProperty
+);
 
-// Update Property
-router.put("/:id", verifyToken, verifyAdmin, updateProperty);
+// Update Property with Photo
+router.put(
+  "/:id",
+  verifyToken,
+  verifyAdmin,
+  upload.single("image"),
+  updateProperty
+);
 
-// Delete Property
 router.delete("/:id", verifyToken, verifyAdmin, deleteProperty);
 
 module.exports = router;
