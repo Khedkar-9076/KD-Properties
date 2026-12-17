@@ -1,0 +1,265 @@
+
+/* MAIN ABOUT PAGE */
+.about-page {
+  background: #F5FAFC;
+  min-height: 100vh;
+  color: #263B45;
+}
+
+/* ABOUT BANNER */
+.about-banner {
+  background: linear-gradient(120deg, #176B70, #12565A);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.about-banner span {
+  color: #F4B183;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-banner h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.about-banner p {
+  color: #DDF1FA;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ABOUT CONTENT */
+.about-content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-text > span {
+  color: #176B70;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.about-text h2 {
+  color: #176B70;
+  font-size: 30px;
+  margin: 15px 0 20px;
+}
+
+.about-text p {
+  color: #71818A;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+/* ABOUT IMAGE */
+.about-image {
+  min-height: 340px;
+  background: linear-gradient(135deg, #DDF1FA, #B8DDEB);
+  border: 1px solid #E2EDF1;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.about-image-box {
+  text-align: center;
+}
+
+.about-image-box span {
+  font-size: 90px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.about-image-box h3 {
+  color: #176B70;
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.about-image-box p {
+  color: #71818A;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+/* PROPERTY SERVICES */
+.about-services {
+  background: #FFFFFF;
+  padding: 65px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading > span {
+  color: #176B70;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  color: #176B70;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #71818A;
+  line-height: 1.7;
+}
+
+/* SERVICE GRID */
+.about-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.about-service-card {
+  background: #F5FAFC;
+  border: 1px solid #E2EDF1;
+  border-radius: 14px;
+  padding: 30px 20px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.about-service-card:hover {
+  transform: translateY(-6px);
+  background: #DDF1FA;
+  box-shadow: 0 10px 25px rgba(23, 107, 112, 0.10);
+}
+
+.about-service-card > span {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.about-service-card h3 {
+  color: #176B70;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.about-service-card p {
+  color: #71818A;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* WHY CHOOSE US */
+.why-choose-us {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.why-choose-us > span {
+  color: #176B70;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.why-choose-us h2 {
+  color: #176B70;
+  font-size: 30px;
+  margin: 12px 0 35px;
+}
+
+/* WHY GRID */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.why-grid > div {
+  background: #FFFFFF;
+  border: 1px solid #E2EDF1;
+  border-radius: 14px;
+  padding: 28px 22px;
+  box-shadow: 0 5px 20px rgba(38, 59, 69, 0.04);
+  transition: 0.3s ease;
+}
+
+.why-grid > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(23, 107, 112, 0.09);
+}
+
+.why-grid > div > span {
+  font-size: 38px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.why-grid h3 {
+  color: #176B70;
+  margin-bottom: 12px;
+}
+
+.why-grid p {
+  color: #71818A;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .about-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-banner {
+    padding: 50px 18px;
+  }
+
+  .about-banner h1 {
+    font-size: 32px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+
+  .about-image {
+    min-height: 250px;
+  }
+
+  .about-services,
+  .why-choose-us {
+    padding: 45px 20px;
+  }
+
+  .about-service-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}

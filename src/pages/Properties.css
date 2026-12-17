@@ -1,0 +1,393 @@
+
+/* MAIN PAGE */
+
+.properties-page {
+  background: #F5FAFC;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* BANNER */
+
+.properties-banner {
+  min-height: 280px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(18,86,90,0.94), rgba(23,107,112,0.76)),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&auto=format&fit=crop&q=85");
+  background-position: center;
+  background-size: cover;
+}
+
+.properties-banner-content {
+  max-width: 700px;
+}
+
+.properties-banner-content > span {
+  color: #F4B183;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.properties-banner h1 {
+  color: white;
+  font-size: 46px;
+  margin: 15px 0;
+}
+
+.properties-banner p {
+  color: #E4F2F3;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* CONTENT */
+
+.properties-content {
+  max-width: 1350px;
+  margin: auto;
+  padding: 55px 7% 85px;
+}
+
+/* FILTER PANEL */
+
+.filter-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  gap: 15px;
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(38,59,69,0.07);
+  border: 1px solid #E2EDF1;
+  margin-bottom: 55px;
+}
+
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #E2EDF1;
+  border-radius: 9px;
+  padding: 0 14px;
+  background: #F8FBFC;
+}
+
+.filter-search span {
+  color: #176B70;
+  font-size: 27px;
+}
+
+.filter-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 0;
+  font-size: 14px;
+  color: #263B45;
+}
+
+.filter-section select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #E2EDF1;
+  border-radius: 9px;
+  outline: none;
+  background: #F8FBFC;
+  color: #263B45;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-section select:focus,
+.filter-search:focus-within {
+  border-color: #176B70;
+}
+
+/* RESULTS HEADING */
+
+.properties-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.properties-results span {
+  color: #176B70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.properties-results h2 {
+  color: #12565A;
+  font-size: 32px;
+  margin-top: 9px;
+}
+
+.properties-results > p {
+  color: #71818A;
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 5px;
+}
+
+/* PROPERTY GRID */
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 27px;
+}
+
+/* PROPERTY CARD */
+
+.property-card {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid #E2EDF1;
+  box-shadow: 0 6px 25px rgba(38,59,69,0.05);
+  transition: 0.3s ease;
+  min-width: 0;
+}
+
+.property-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(38,59,69,0.12);
+}
+
+.property-card-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #DDF1FA;
+}
+
+.property-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.property-card:hover .property-card-image img {
+  transform: scale(1.06);
+}
+
+/* RENT SALE BADGE */
+
+.property-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 17px;
+  border-radius: 25px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.property-badge.rent {
+  background: #176B70;
+}
+
+.property-badge.sale {
+  background: #E99B64;
+  color: #263B45;
+}
+
+/* PROPERTY INFO */
+
+.property-card-info {
+  padding: 22px;
+}
+
+.property-location {
+  color: #71818A;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.property-card-info h3 {
+  color: #12565A;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.property-description {
+  color: #71818A;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+  margin-bottom: 20px;
+}
+
+.property-card-bottom {
+  border-top: 1px solid #E2EDF1;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.property-card-bottom h4 {
+  color: #176B70;
+  font-size: 16px;
+}
+
+.property-card-bottom a {
+  text-decoration: none;
+  background: #176B70;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.property-card-bottom a:hover {
+  background: #F4B183;
+  color: #263B45;
+}
+
+/* NO PROPERTIES */
+
+.no-properties {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 65px 20px;
+  text-align: center;
+  border-radius: 15px;
+  border: 1px solid #E2EDF1;
+}
+
+.no-properties > span {
+  font-size: 55px;
+}
+
+.no-properties h3 {
+  color: #12565A;
+  margin: 15px 0 10px;
+}
+
+.no-properties p {
+  color: #71818A;
+  margin-bottom: 20px;
+}
+
+.no-properties button {
+  background: #176B70;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.no-properties button:hover {
+  background: #F4B183;
+  color: #263B45;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .properties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .properties-content {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .properties-banner {
+    min-height: 240px;
+    padding: 45px 6%;
+  }
+
+  .properties-banner h1 {
+    font-size: 34px;
+  }
+
+  .properties-banner p {
+    font-size: 14px;
+  }
+
+  .properties-content {
+    padding: 35px 5% 60px;
+  }
+
+  .filter-section {
+    grid-template-columns: 1fr;
+    padding: 17px;
+    margin-bottom: 40px;
+  }
+
+  .properties-results {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .properties-results h2 {
+    font-size: 27px;
+  }
+
+  .properties-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .property-card-image {
+    height: 230px;
+  }
+}
+
+@media (max-width: 380px) {
+  .property-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.property-category-label {
+  display: inline-block;
+  color: #176B70;
+  background: #DDF1FA;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  margin: 6px 0;
+}
+.no-property-image {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  background: #DDF1FA;
+  color: #71818A;
+  width: 100%;
+}
+.page-error, .form-error {
+  color: #B42318;
+  background: #FFF0EF;
+  border-radius: 8px;
+  padding: 10px 14px;
+}

@@ -1,0 +1,247 @@
+
+/* MAIN PAGE */
+.property-details-page {
+  background: #F5FAFC;
+  min-height: 100vh;
+  color: #263B45;
+}
+
+/* BANNER */
+.details-banner {
+  background: linear-gradient(120deg, #176B70, #12565A);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.details-banner h1 {
+  font-size: 38px;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.details-banner p {
+  color: #DDF1FA;
+  font-size: 16px;
+}
+
+/* MAIN CONTAINER */
+.details-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 25px 50px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+/* PROPERTY IMAGE */
+.details-image {
+  min-height: 400px;
+  background: linear-gradient(135deg, #DDF1FA, #B8DDEB);
+  border: 1px solid #E2EDF1;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.details-image span {
+  font-size: 130px;
+}
+
+.details-image small {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #176B70;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* PROPERTY INFORMATION */
+.details-info {
+  background: #FFFFFF;
+  padding: 30px;
+  border: 1px solid #E2EDF1;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(38, 59, 69, 0.06);
+}
+
+.details-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #E2EDF1;
+  padding-bottom: 20px;
+}
+
+.details-heading h2 {
+  margin-top: 0;
+  font-size: 27px;
+  color: #263B45;
+}
+
+.details-heading p {
+  color: #71818A;
+  margin-top: 8px;
+}
+
+.details-heading h3 {
+  color: #176B70;
+  font-size: 21px;
+}
+
+/* DESCRIPTION AND FEATURES */
+.details-description,
+.details-features {
+  margin-top: 25px;
+}
+
+.details-description h3,
+.details-features h3 {
+  color: #176B70;
+  margin-bottom: 12px;
+}
+
+.details-description p {
+  color: #71818A;
+  line-height: 1.8;
+}
+
+.details-features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.details-features li {
+  padding: 11px 0;
+  color: #52636B;
+  border-bottom: 1px solid #E2EDF1;
+}
+
+/* ENQUIRY BUTTON */
+.enquiry-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: #176B70;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.enquiry-btn:hover {
+  background: #F4B183;
+  color: #263B45;
+}
+
+/* ENQUIRY FORM */
+.enquiry-form {
+  margin-top: 25px;
+  padding: 25px;
+  background: #DDF1FA;
+  border: 1px solid #E2EDF1;
+  border-radius: 12px;
+}
+
+.enquiry-form h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #12565A;
+}
+
+.enquiry-form input,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #D2E2E9;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  background: #FFFFFF;
+  color: #263B45;
+  transition: 0.3s ease;
+}
+
+.enquiry-form input:focus,
+.enquiry-form textarea:focus {
+  border-color: #176B70;
+  box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.08);
+}
+
+.enquiry-form button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: #176B70;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.enquiry-form button:hover {
+  background: #F4B183;
+  color: #263B45;
+}
+
+/* NOT FOUND */
+.property-not-found {
+  text-align: center;
+  padding: 100px 20px;
+  color: #71818A;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .details-container {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+  }
+
+  .details-image {
+    min-height: 280px;
+  }
+
+  .details-image span {
+    font-size: 100px;
+  }
+
+  .details-info {
+    padding: 22px;
+  }
+
+  .details-banner {
+    padding: 45px 18px;
+  }
+
+  .details-banner h1 {
+    font-size: 30px;
+  }
+}
+
+/* Database property images */
+.details-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+}
