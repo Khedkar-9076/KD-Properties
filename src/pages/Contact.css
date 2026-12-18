@@ -347,3 +347,73 @@
     height: 280px;
   }
 }
+
+/* DARK MODE - CONTACT PAGE */
+
+[data-theme="dark"] .contact-page {
+  background: #17252D;
+  color: #F1F5F7;
+}
+
+[data-theme="dark"] .contact-info,
+[data-theme="dark"] .contact-form-box {
+  background: #263B45;
+  border-color: #3B5662;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .contact-info h2,
+[data-theme="dark"] .contact-form-box label {
+  color: #F1F5F7;
+}
+
+[data-theme="dark"] .contact-info > span,
+[data-theme="dark"] .contact-info-card h3,
+[data-theme="dark"] .contact-form-box h2,
+[data-theme="dark"] .contact-map-section h2 {
+  color: #78C8D0;
+}
+
+[data-theme="dark"] .contact-info > p,
+[data-theme="dark"] .contact-info-card p,
+[data-theme="dark"] .contact-form-box > p {
+  color: #B8C8D0;
+}
+
+[data-theme="dark"] .contact-info-card {
+  background: #1D303A;
+  border-color: #3B5662;
+}
+
+[data-theme="dark"] .contact-info-card:hover {
+  background: #304B56;
+}
+
+[data-theme="dark"] .contact-info-card > span {
+  background: #304B56;
+}
+
+[data-theme="dark"] .contact-form-box input,
+[data-theme="dark"] .contact-form-box textarea {
+  background: #1D303A;
+  color: #F1F5F7;
+  border-color: #49616B;
+}
+
+[data-theme="dark"] .contact-form-box input::placeholder,
+[data-theme="dark"] .contact-form-box textarea::placeholder {
+  color: #A2B3BA;
+}
+
+[data-theme="dark"] .contact-form-box input:focus,
+[data-theme="dark"] .contact-form-box textarea:focus {
+  border-color: #78C8D0;
+}
+
+[data-theme="dark"] .contact-map-section iframe {
+  border-color: #3B5662;
+}
+
+[data-theme="dark"] .call-button:hover {
+  color: #263B45;
+}

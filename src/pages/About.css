@@ -263,3 +263,57 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* DARK MODE - ABOUT PAGE */
+
+[data-theme="dark"] .about-page {
+  background: #17252D;
+  color: #F1F5F7;
+}
+
+[data-theme="dark"] .about-text > span,
+[data-theme="dark"] .about-text h2,
+[data-theme="dark"] .section-heading > span,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .about-service-card h3,
+[data-theme="dark"] .why-choose-us > span,
+[data-theme="dark"] .why-choose-us h2,
+[data-theme="dark"] .why-grid h3 {
+  color: #78C8D0;
+}
+
+[data-theme="dark"] .about-text p,
+[data-theme="dark"] .section-heading p,
+[data-theme="dark"] .about-service-card p,
+[data-theme="dark"] .why-grid p,
+[data-theme="dark"] .about-image-box p {
+  color: #B8C8D0;
+}
+
+[data-theme="dark"] .about-services {
+  background: #1D303A;
+}
+
+[data-theme="dark"] .about-service-card,
+[data-theme="dark"] .why-grid > div {
+  background: #263B45;
+  border-color: #3B5662;
+}
+
+[data-theme="dark"] .about-service-card:hover {
+  background: #304B56;
+}
+
+[data-theme="dark"] .why-grid > div {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .about-image {
+  background: linear-gradient(135deg, #263F4A, #304F5B);
+  border-color: #3B5662;
+}
+
+[data-theme="dark"] .about-image-box h3 {
+  color: #78C8D0;
+}
