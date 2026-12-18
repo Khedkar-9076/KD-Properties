@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LangContext";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://acceptable-illumination-production-fb25924e.up.railway.app";
 
 const ManageProperties = () => {
   const { t } = useLanguage();

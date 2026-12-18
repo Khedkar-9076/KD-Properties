@@ -42,7 +42,7 @@ const Contact = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/enquiries",
+        "https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries",
         {
           method: "POST",
           headers: {

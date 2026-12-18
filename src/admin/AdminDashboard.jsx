@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LangContext";
 
-const API = "http://localhost:5000/api";
+const API = "https://acceptable-illumination-production-fb25924e.up.railway.app/api";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./AdminSettings.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://acceptable-illumination-production-fb25924e.up.railway.app/api";
 
 const AdminSettings = () => {
   const token = localStorage.getItem("adminToken");

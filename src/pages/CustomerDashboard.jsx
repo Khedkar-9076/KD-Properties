@@ -38,7 +38,7 @@ const CustomerDashboard = () => {
     }
 
     Promise.all([
-      fetch("http://localhost:5000/api/customers/profile", {
+      fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/profile", {
         headers: { Authorization: `Bearer ${token}` }
       }).then(async (r) => {
         const d = await r.json();
@@ -46,7 +46,7 @@ const CustomerDashboard = () => {
         return d.customer;
       }),
 
-      fetch("http://localhost:5000/api/enquiries/mine", {
+      fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries/mine", {
         headers: { Authorization: `Bearer ${token}` }
       }).then(async (r) => {
         const d = await r.json();
@@ -157,7 +157,7 @@ const CustomerDashboard = () => {
       setSavingProfile(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/customers/profile",
+        "https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/profile",
         {
           method: "PUT",
           headers: {

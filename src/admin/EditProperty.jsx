@@ -18,7 +18,7 @@ const reverseCategoryMap = {
   shops: "Shop"
 };
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://acceptable-illumination-production-fb25924e.up.railway.app";
 
 const EditProperty = () => {
   const { id } = useParams();

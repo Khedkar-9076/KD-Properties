@@ -9,18 +9,18 @@ const AdminEnquiries = () => {
   const [loading, setLoading] = useState(true); const [error, setError] = useState("");
   const token = localStorage.getItem("adminToken");
   const load = useCallback(async () => {
-    try { setLoading(true); setError(""); const r = await fetch("http://localhost:5000/api/enquiries", { headers: { Authorization: `Bearer ${token}` } }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("enquiriesLoadFailed")); setEnquiries(d.enquiries || []); }
+    try { setLoading(true); setError(""); const r = await fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries", { headers: { Authorization: `Bearer ${token}` } }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("enquiriesLoadFailed")); setEnquiries(d.enquiries || []); }
     catch (e) { setError(e.message || t("backendConnectionFailed")); } finally { setLoading(false); }
   }, [token, t]);
   useEffect(() => { load(); }, [load]);
   const filtered = useMemo(() => enquiries.filter(x => `${x.customer_name} ${x.phone} ${x.property_title || ""}`.toLowerCase().includes(search.toLowerCase()) && (filter === "All" || x.status === filter)), [enquiries, search, filter]);
   const updateStatus = async (id, status) => {
-    try { const r = await fetch(`http://localhost:5000/api/enquiries/${id}/status`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("statusUpdateFailed")); setEnquiries(prev => prev.map(x => x.id === id ? { ...x, status } : x)); }
+    try { const r = await fetch(`https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries/${id}/status`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("statusUpdateFailed")); setEnquiries(prev => prev.map(x => x.id === id ? { ...x, status } : x)); }
     catch (e) { setError(e.message); }
   };
   const deleteEnquiry = async (id) => {
     if (!window.confirm(t("confirmDeleteEnquiry"))) return;
-    try { const r = await fetch(`http://localhost:5000/api/enquiries/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("enquiryDeleteFailed")); setEnquiries(prev => prev.filter(x => x.id !== id)); }
+    try { const r = await fetch(`https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }); const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message || t("enquiryDeleteFailed")); setEnquiries(prev => prev.filter(x => x.id !== id)); }
     catch (e) { setError(e.message); }
   };
   const dateLabel = value => value ? new Date(value).toLocaleDateString() : "—";

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../context/LangContext";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://acceptable-illumination-production-fb25924e.up.railway.app";
 
 const categoryKeys = {
   Room: "rooms",

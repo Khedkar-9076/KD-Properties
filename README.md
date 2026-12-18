@@ -54,8 +54,8 @@ npm.cmd run dev
 ```
 
 - Frontend: http://localhost:5173
-- Backend: http://localhost:5000
-- Database check: http://localhost:5000/api/db-test
+- Backend: https://acceptable-illumination-production-fb25924e.up.railway.app
+- Database check: https://acceptable-illumination-production-fb25924e.up.railway.app/api/db-test
 
 Keep both terminals running while using the website.
 

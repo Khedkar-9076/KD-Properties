@@ -30,7 +30,7 @@ const AdminLogin = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/customers/admin/login",
+        "https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/admin/login",
         {
           method: "POST",
           headers: {

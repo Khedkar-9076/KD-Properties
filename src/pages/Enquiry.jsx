@@ -10,9 +10,9 @@ const Enquiry = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", email: "", property_id: "", enquiry_type: "Rent", message: "" });
   const [error, setError] = useState(""); const [submitted, setSubmitted] = useState(false); const [loading, setLoading] = useState(false);
   useEffect(() => {
-    fetch("http://localhost:5000/api/properties").then(r => r.json()).then(d => { if (d.success) setProperties(d.properties || []); }).catch(() => {});
+    fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/properties").then(r => r.json()).then(d => { if (d.success) setProperties(d.properties || []); }).catch(() => {});
     const token = localStorage.getItem("customerToken");
-    if (token) fetch("http://localhost:5000/api/customers/profile", { headers: { Authorization: `Bearer ${token}` } })
+    if (token) fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/profile", { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.json()).then(d => { if (d.success) { setCustomer(d.customer); localStorage.setItem("customerData", JSON.stringify(d.customer)); } }).catch(() => {});
   }, []);
   const handleChange = (e) => {
@@ -26,7 +26,7 @@ const Enquiry = () => {
     e.preventDefault(); setError(""); setSubmitted(false); setLoading(true);
     try {
       const token = localStorage.getItem("customerToken");
-          const response = await fetch("http://localhost:5000/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ customer_name: customer?.name || formData.name, phone: customer?.phone || formData.phone, email: customer?.email || formData.email || null, property_id: formData.property_id || null, enquiry_type: formData.enquiry_type, message: formData.message }) });
+          const response = await fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ customer_name: customer?.name || formData.name, phone: customer?.phone || formData.phone, email: customer?.email || formData.email || null, property_id: formData.property_id || null, enquiry_type: formData.enquiry_type, message: formData.message }) });
       const data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || t("enquirySubmitFailed"));
       setSubmitted(true); setFormData({ name: "", phone: "", email: "", property_id: "", enquiry_type: "Rent", message: "" });
     } catch (err) { setError(err.message || t("backendConnectionFailed")); }

@@ -14,7 +14,7 @@ const CustomerRegister = () => {
     setLoading(true);
     try {
       const payload = { name: formData.name, email: formData.email, phone: formData.phone, password: formData.password };
-      const response = await fetch("http://localhost:5000/api/customers/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.message || t("registrationFailed"));
       alert(t("registrationSuccess")); navigate("/customer-login");

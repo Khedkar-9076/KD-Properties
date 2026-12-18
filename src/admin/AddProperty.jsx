@@ -106,7 +106,7 @@ const AddProperty = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/properties",
+        "https://acceptable-illumination-production-fb25924e.up.railway.app/api/properties",
         {
           method: "POST",
           headers: {

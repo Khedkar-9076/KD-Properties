@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LangContext";
 
-const API = "http://localhost:5000/api";
+const API = "https://acceptable-illumination-production-fb25924e.up.railway.app/api";
 
 const AdminCustomers = () => {
   const { t } = useLanguage();

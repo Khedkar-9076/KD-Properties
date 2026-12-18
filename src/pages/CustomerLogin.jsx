@@ -12,7 +12,7 @@ const CustomerLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault(); setError(""); setLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/api/customers/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData) });
+      const response = await fetch("https://acceptable-illumination-production-fb25924e.up.railway.app/api/customers/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData) });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.message || t("loginFailed"));
       localStorage.setItem("customerToken", data.token);
